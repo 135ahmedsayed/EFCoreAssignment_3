@@ -1,5 +1,6 @@
-﻿using EFCoreAssignment_3.Context;
-using EFCoreAssignment_3.Models;
+﻿using System.Text.Json;
+using EFCoreAssignment_3.Context;
+using EFCoreAssignment_3.Models.DataSeeding;
 
 namespace EFCoreAssignment_3
 {
@@ -8,7 +9,7 @@ namespace EFCoreAssignment_3
         static void Main(string[] args)
         {
             #region Adding Related
-            using var context = new CompanyDbContext();
+            //using var context = new CompanyDbContext();
             #region First_Way
             //var Dept1 = new Departments { Location = "Alex", Name = "Pubg1" };
             //var Dept2 = new Departments { Location = "Sohag", Name = "Pubg2" };
@@ -48,7 +49,19 @@ namespace EFCoreAssignment_3
             //context.Employees.AddRange(Emp1);
             //context.SaveChanges();
             #endregion
+
             #endregion
+
+            #region Data Seeding
+            var data = File.ReadAllText(@"C:\Users\A7med_$ayed\OneDrive - Benha University (Faculty Of Computers & Information Technolgy)\Desktop\Entity-Framwork-Core\Sec3\EFCoreAssignment_3\EFCoreAssignment_3\Models\DataSeeding\test.json");
+            var airlines = JsonSerializer.Deserialize<List<Airline>>(data);
+            foreach (var airline in airlines)
+            {
+                Console.WriteLine($"Airline: {airline.Name}");
+                Console.WriteLine($"Address: {airline.Address}");
+                Console.WriteLine($"Contact: {airline.Contact_person}");
+            }
+                #endregion
             Console.ReadLine();
         }
     }

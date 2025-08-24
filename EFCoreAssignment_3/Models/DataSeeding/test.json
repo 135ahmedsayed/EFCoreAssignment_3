@@ -1,0 +1,35 @@
+[
+    {
+        "Name": "EgyptAir",
+        "Address": "Cairo",
+        "Contact_person": "Mohamed Ali",
+        "phones": [
+            {
+            "Phones": "0102463933"
+            },
+            {
+            "Phones": "0102323333"
+            }
+        ]
+    },
+    {
+        "Name": "EgyptAir",
+        "Address": "Alex",
+        "Contact_person": "Ahmed Sayed",
+        "phones": [
+            {
+            "Phones": "01024657933"
+            }
+        ]
+    },
+    {
+        "Name": "EgyptAir",
+        "Address": "Cairo",
+        "Contact_person": "Samar Ahmed",
+        "phones": [
+            {
+            "Phones": "01024612221"
+            }
+        ]
+    }
+]
