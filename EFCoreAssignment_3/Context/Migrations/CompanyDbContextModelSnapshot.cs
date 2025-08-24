@@ -21,7 +21,7 @@ namespace EFCoreAssignment_3.Context.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EFCoreAssignment_3.Models.Employees", b =>
+            modelBuilder.Entity("EFCoreAssignment_3.Models.FulltimeEmployee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -37,10 +37,8 @@ namespace EFCoreAssignment_3.Context.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("EmpType")
-                        .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("nvarchar(13)");
+                    b.Property<decimal>("MonthSalary")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -48,26 +46,24 @@ namespace EFCoreAssignment_3.Context.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Employees");
-
-                    b.HasDiscriminator<string>("EmpType").HasValue("Employees");
-
-                    b.UseTphMappingStrategy();
-                });
-
-            modelBuilder.Entity("EFCoreAssignment_3.Models.FulltimeEmployee", b =>
-                {
-                    b.HasBaseType("EFCoreAssignment_3.Models.Employees");
-
-                    b.Property<decimal>("MonthSalary")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasDiscriminator().HasValue("FTE");
+                    b.ToTable("FulltimeEmployees");
                 });
 
             modelBuilder.Entity("EFCoreAssignment_3.Models.ParttimeEmployee", b =>
                 {
-                    b.HasBaseType("EFCoreAssignment_3.Models.Employees");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("HourlyRate")
                         .HasColumnType("decimal(18,2)");
@@ -75,7 +71,13 @@ namespace EFCoreAssignment_3.Context.Migrations
                     b.Property<int>("HoursWorked")
                         .HasColumnType("int");
 
-                    b.HasDiscriminator().HasValue("PTE");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ParttimeEmployees");
                 });
 #pragma warning restore 612, 618
         }
