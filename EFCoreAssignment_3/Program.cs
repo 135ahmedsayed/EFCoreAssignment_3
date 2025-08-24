@@ -85,8 +85,23 @@ namespace EFCoreAssignment_3
             //Console.WriteLine($"Employee Name: {e.Name}, Department: {e.departments.Name}");
             #endregion
             #region Join(Lazy Loading)
-            var e = context.Employees.First(f => f.Id == 1);
-            Console.WriteLine(e.Id+ " " + e.Name + " " + e.departments.Name);
+            //var e = context.Employees.First(f => f.Id == 1);
+            //Console.WriteLine(e.Id+ " " + e.Name + " " + e.departments.Name);
+            #endregion
+            #region Projection
+            var e = context.Employees.Select(e => new
+            {
+                e.Id,
+                e.Name,
+                e.Email,
+                e.Address,
+                DepartmentName = e.departments.Name,
+                DepartmentLocation = e.departments.Location,
+            });
+            foreach (var item in e)
+            {
+                Console.WriteLine($"Id: {item.Id}, Name: {item.Name}, Email: {item.Email}, Address: {item.Address}, Department Name: {item.DepartmentName}, Department Location: {item.DepartmentLocation}");
+            }
             #endregion
             Console.ReadLine();
         }
