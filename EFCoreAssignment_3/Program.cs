@@ -68,7 +68,6 @@ namespace EFCoreAssignment_3
             //if(context.Database.GetPendingMigrations().Any())
             //    context.Database.Migrate();
             #endregion
-
             #region Join(Explicit Loading = 2 Request)
             //var e = context.Employees.First(f => f.Id == 1);
             //var d = context.Departments.First();
@@ -89,18 +88,29 @@ namespace EFCoreAssignment_3
             //Console.WriteLine(e.Id+ " " + e.Name + " " + e.departments.Name);
             #endregion
             #region Projection
-            var e = context.Employees.Select(e => new
+            //var e = context.Employees.Select(e => new
+            //{
+            //    e.Id,
+            //    e.Name,
+            //    e.Email,
+            //    e.Address,
+            //    DepartmentName = e.departments.Name,
+            //    DepartmentLocation = e.departments.Location,
+            //});
+            //foreach (var item in e)
+            //{
+            //    Console.WriteLine($"Id: {item.Id}, Name: {item.Name}, Email: {item.Email}, Address: {item.Address}, Department Name: {item.DepartmentName}, Department Location: {item.DepartmentLocation}");
+            //}
+            #endregion
+            #region Filter Find(PK)
+            var e = context.Employees.Find(2);
+            if (e != null)
             {
-                e.Id,
-                e.Name,
-                e.Email,
-                e.Address,
-                DepartmentName = e.departments.Name,
-                DepartmentLocation = e.departments.Location,
-            });
-            foreach (var item in e)
+                Console.WriteLine($"Id: {e.Id}, Name: {e.Name}, Email: {e.Email}, Address: {e.Address}, Department Id: {e.DeptId}");
+            }
+            else
             {
-                Console.WriteLine($"Id: {item.Id}, Name: {item.Name}, Email: {item.Email}, Address: {item.Address}, Department Name: {item.DepartmentName}, Department Location: {item.DepartmentLocation}");
+                Console.WriteLine("Employee not found.");
             }
             #endregion
             Console.ReadLine();
