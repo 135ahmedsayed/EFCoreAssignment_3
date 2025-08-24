@@ -21,7 +21,7 @@ namespace EFCoreAssignment_3.Context.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EFCoreAssignment_3.Models.FulltimeEmployee", b =>
+            modelBuilder.Entity("EFCoreAssignment_3.Models.Departments", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -29,16 +29,9 @@ namespace EFCoreAssignment_3.Context.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Address")
+                    b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<decimal>("MonthSalary")
-                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -46,10 +39,10 @@ namespace EFCoreAssignment_3.Context.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("FulltimeEmployees");
+                    b.ToTable("Departments");
                 });
 
-            modelBuilder.Entity("EFCoreAssignment_3.Models.ParttimeEmployee", b =>
+            modelBuilder.Entity("EFCoreAssignment_3.Models.Employees", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -61,23 +54,39 @@ namespace EFCoreAssignment_3.Context.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("DeptId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("HourlyRate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("HoursWorked")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("VarChar");
 
                     b.HasKey("Id");
 
-                    b.ToTable("ParttimeEmployees");
+                    b.HasIndex("DeptId");
+
+                    b.ToTable("Employee", (string)null);
+                });
+
+            modelBuilder.Entity("EFCoreAssignment_3.Models.Employees", b =>
+                {
+                    b.HasOne("EFCoreAssignment_3.Models.Departments", "departments")
+                        .WithMany("employees")
+                        .HasForeignKey("DeptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("departments");
+                });
+
+            modelBuilder.Entity("EFCoreAssignment_3.Models.Departments", b =>
+                {
+                    b.Navigation("employees");
                 });
 #pragma warning restore 612, 618
         }
