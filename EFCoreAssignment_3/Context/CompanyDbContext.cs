@@ -13,7 +13,7 @@ namespace EFCoreAssignment_3.Context
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=CompanyDbase;Trusted_Connection =true;trustServerCertificate = true;");
+            optionsBuilder.UseLazyLoadingProxies().UseSqlServer("Server=.;Database=CompanyDbase;Trusted_Connection =true;trustServerCertificate = true;");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -34,10 +34,6 @@ namespace EFCoreAssignment_3.Context
                  .HasKey(id => id.Id);
                 b.Property(p => p.Name)
                 .HasMaxLength(20)
-                .IsRequired()
-                .HasColumnType("VarChar");
-                b.Property(p => p.phone)
-                .HasMaxLength(11)
                 .IsRequired()
                 .HasColumnType("VarChar");
                 b.HasOne(x => x.departments)

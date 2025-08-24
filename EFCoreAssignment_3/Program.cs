@@ -65,8 +65,28 @@ namespace EFCoreAssignment_3
             #endregion
 
             #region Apply Migrations
-            if(context.Database.GetPendingMigrations().Any())
-                context.Database.Migrate();
+            //if(context.Database.GetPendingMigrations().Any())
+            //    context.Database.Migrate();
+            #endregion
+
+            #region Join(Explicit Loading = 2 Request)
+            //var e = context.Employees.First(f => f.Id == 1);
+            //var d = context.Departments.First();
+            ////referance
+            //context.Entry(e).Reference(x => x.departments).Load();
+            ////collection
+            //context.Entry(d).Collection(x => x.employees).Load();
+            //Console.WriteLine($"Employee Name: {e.Name}, Department: {e.departments.Name}");
+            #endregion
+            #region Join(Eager Loading = 1 Request)
+            //var e = context.Employees
+            //        .Include(x => x.departments)
+            //        .FirstOrDefault(f => f.Id == 1);
+            //Console.WriteLine($"Employee Name: {e.Name}, Department: {e.departments.Name}");
+            #endregion
+            #region Join(Lazy Loading)
+            var e = context.Employees.First(f => f.Id == 1);
+            Console.WriteLine(e.Id+ " " + e.Name + " " + e.departments.Name);
             #endregion
             Console.ReadLine();
         }
