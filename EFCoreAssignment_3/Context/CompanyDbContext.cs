@@ -36,6 +36,10 @@ namespace EFCoreAssignment_3.Context
                 .HasMaxLength(20)
                 .IsRequired()
                 .HasColumnType("VarChar");
+                b.Property(p => p.phone)
+                .HasMaxLength(11)
+                .IsRequired()
+                .HasColumnType("VarChar");
                 b.HasOne(x => x.departments)
                  .WithMany(x => x.employees)
                  .HasForeignKey(x => x.DeptId);
